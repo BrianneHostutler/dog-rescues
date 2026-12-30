@@ -1,158 +1,133 @@
-/*reset*/
-html, body, div, span, applet, object, iframe,
-h1, h2, h3, h4, h5, h6, p, blockquote, pre,
-a, abbr, acronym, address, big, cite, code,
-del, dfn, em, img, ins, kbd, q, s, samp,
-small, strike, strong, sub, sup, tt, var,
-b, u, i, center,
-dl, dt, dd, ol, ul, li,
-fieldset, form, label, legend,
-table, caption, tbody, tfoot, thead, tr, th, td,
-article, aside, canvas, details, embed,
-figure, figcaption, footer, header, hgroup,
-menu, nav, output, ruby, section, summary,
-time, mark, audio, video {
-  margin: 0;
-  padding: 0;
-  border: 0;
-  font-size: 100%;
-  font: inherit;
-  vertical-align: baseline; }
+/* Keep this file and sass/style.scss identical. It is plain CSS, so no build step is needed. */
+:root {
+  --ink: #333b3a;
+  --dark: #12312d;
+  --muted: #5b6664;
+  --teal: #4abdac;
+  --orange: #c4360c;
+  --line: #d9dedd;
+}
 
-/* HTML5 display-role reset for older browsers */
-article, aside, details, figcaption, figure,
-footer, header, hgroup, menu, nav, section {
-  display: block; }
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-  line-height: 1; }
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font: 400 16px/1.6 "Open Sans", "Helvetica Neue", Arial, sans-serif;
+}
 
-ol, ul {
-  list-style: none; }
+[hidden] { display: none !important; }
 
-blockquote, q {
-  quotes: none; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
 
-blockquote:before, blockquote:after,
-q:before, q:after {
-  content: '';
-  content: none; }
+h1, h2, h3 {
+  color: var(--dark);
+  font-weight: 700;
+  font-stretch: 75%;
+  line-height: 1.2;
+}
 
-table {
-  border-collapse: collapse;
-  border-spacing: 0; }
+h2 { font-size: 32px; text-align: center; text-wrap: balance; }
 
-/*COLORS*/
-/*GRID*/
-.row {
-  max-width: 980px;
-  margin: 0 auto;
-  clear: both; }
+a { color: var(--orange); text-underline-offset: 3px; }
+a:hover { color: var(--dark); }
+:focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; }
 
-.medium-10 {
-  width: 80%; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 20px; }
 
-.medium-6 {
-  width: 100%; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; padding: 8px 14px; background: #fff; }
 
-.medium-4 {
-  width: 33.3%;
-  float: left; }
+/* Title bar and photos */
+h1 { padding: 24px 20px; background: var(--teal); font-size: 46px; text-align: center; }
 
-.medium-3 {
-  width: 25%;
-  float: left; }
+.photos { display: flex; max-width: 980px; margin: 0 auto; }
+.photos img { display: block; width: 25%; height: auto; }
 
-.medium-centered {
-  margin: 0 auto; }
+.intro { padding-top: 32px; padding-bottom: 36px; }
+.intro p { max-width: 38em; margin: 0 auto; font-size: 18px; text-align: center; }
 
-.text-center {
-  text-align: center; }
+/* Search */
+#find::before { content: ""; display: block; margin-bottom: 36px; border-top: 1px solid var(--line); }
 
-/*TYPOGRAPHY*/
-h1, h2, h3, p {
-  color: #4A4A4A; }
+#search { display: flex; justify-content: center; gap: 16px; margin-top: 24px; }
+#search div { width: 290px; }
+label { display: block; margin-bottom: 4px; font-size: 15px; font-weight: 600; }
 
-h1 {
-  font-family: "Open Sans Condensed", sans-serif;
-  font-size: 40px;
-  color: #ffffff; }
-
-h2 {
-  font-family: "Open Sans Condensed", sans-serif;
-  font-size: 24px;
-  margin-top: 20px; }
-
-h3 {
-  font-family: "Open Sans Condensed", sans-serif;
-  font-size: 18px; }
-
-p, li, a {
-  font-family: "Open Sans", sans-serif; }
-
-.header-wrapper {
-  background-color: #4ABDAC;
-  padding-bottom: 25px;
+input, select {
   width: 100%;
-  padding-top: 25px;
-  text-align: center;
-  color: #ffffff; }
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #7d8a88;
+  border-radius: 0;
+  color: var(--ink);
+  background-color: #fff;
+  font: inherit;
+}
 
-.footer-wrapper {
-  background-color: #4ABDAC;
-  padding-bottom: 25px;
-  width: 100%;
-  padding-top: 25px;
-  margin-top: 40px; }
-  .footer-wrapper p {
-    color: #ffffff;
-    line-height: 22px;
-    text-align: center; }
+select {
+  padding-right: 38px;
+  appearance: none;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2312312d' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+}
 
-.main-image {
-  width: 100%; }
+.status { margin-top: 18px; text-align: center; }
+.status button {
+  padding: 8px 4px;
+  border: 0;
+  color: var(--orange);
+  background: none;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.status button:hover { color: var(--dark); }
 
-.intro {
-  padding: 10px 0; }
-  .intro p {
-    line-height: 22px;
-    margin-bottom: 20px; }
-  .intro a {
-    color: #FC4A1A; }
+.hint { margin-top: 14px; color: var(--muted); font-size: 15px; text-align: center; }
 
-.listing {
-  padding: 0 20px; }
+/* Listings */
+#listings { columns: 3; column-gap: 44px; margin-top: 28px; }
+#listings.few { columns: auto; max-width: 300px; margin-left: auto; margin-right: auto; }
+.county { break-inside: avoid; padding-bottom: 34px; }
+.county h3 { padding-bottom: 6px; border-bottom: 3px solid var(--teal); font-size: 23px; }
+.county li { margin-top: 10px; line-height: 1.4; }
+.county li a { display: inline-block; padding: 2px 0; font-weight: 600; }
+.town { display: block; color: var(--muted); font-size: 15px; }
 
-.county h3 {
-  margin-bottom: 20px;
-  padding-top: 50px; }
+/* Adopting tips and contact */
+.guide { padding-bottom: 20px; }
+.guide h2::before { content: ""; display: block; margin-bottom: 40px; border-top: 1px solid var(--line); }
+.tips { columns: 2; column-gap: 44px; margin-top: 28px; }
+.tips div { break-inside: avoid; padding-bottom: 24px; }
+.tips h3 { font-size: 21px; }
+.tips p { margin-top: 4px; }
 
-.county li {
-  margin-bottom: 25px;
-  font-size: 14px;
-  line-height: 20px; }
-  .county li a {
-    color: #FC4A1A; }
+.suggest { padding-bottom: 56px; text-align: center; }
+.suggest::before { content: ""; display: block; margin-bottom: 40px; border-top: 1px solid var(--line); }
+.suggest p { max-width: 38em; margin: 10px auto 0; }
 
-.county ul {
-  padding-right: 25px; }
+footer { padding: 26px 0; color: var(--dark); background: var(--teal); font-size: 15px; text-align: center; }
+footer p { max-width: 50em; margin: 0 auto; }
+footer p + p { margin-top: 8px; }
 
-/*------------------------
-    MEDIA QUERIES
--------------------------*/
-@media only screen and (max-width: 639px) {
-  h1 {
-    font-size: 35px; }
-  .small-6 {
-    width: 50%;
-    float: left; }
-  .small-hide {
-    display: none; }
-  .medium-4 {
-    width: 100%;
-    float: none; } }
+@media (max-width: 860px) {
+  #listings { columns: 2; }
+}
 
-@media only screen and (max-width: 500px) {
-  h1 {
-    font-size: 42px;
-    line-height: 50px; } }
+@media (max-width: 580px) {
+  h1 { padding: 18px 16px; font-size: 32px; }
+  h2 { font-size: 27px; }
+  .photos { flex-wrap: wrap; }
+  .photos img { width: 50%; }
+  .intro { padding-top: 24px; padding-bottom: 28px; }
+  .intro p { font-size: 17px; }
+  #search { flex-direction: column; gap: 14px; }
+  #search div { width: 100%; }
+  #listings, .tips { columns: auto; }
+  #listings.few { max-width: none; }
+}
